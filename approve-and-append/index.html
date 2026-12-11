@@ -305,6 +305,145 @@
   /* Honeypot: kept out of sight and out of the tab order */
   .hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
   #pilotForm{position:relative}
+
+  /* ================= Class Check-In (step 5) ================= */
+  /* Settings */
+  .settings{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+  .settings .fg{display:flex;flex-direction:column;gap:5px}
+  .settings label{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .settings .with-unit{display:flex;align-items:center;gap:6px}
+  .settings input[type=number]{width:92px}
+  .legend-bands{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .band{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid}
+  .band i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .band.green{background:var(--ok-soft);border-color:var(--ok-line);color:#14532d}
+  .band.green i{background:#22c55e}
+  .band.yellow{background:var(--warn-soft);border-color:var(--warn-line);color:#713f12}
+  .band.yellow i{background:#eab308}
+  .band.red{background:var(--bad-soft);border-color:var(--bad-line);color:#7f1d1d}
+  .band.red i{background:#ef4444}
+  .settings-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .batch-note{flex-basis:100%;margin:0}
+
+  /* Board */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+  .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .col{border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);overflow:hidden;min-height:220px;display:flex;flex-direction:column}
+  .col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .col-head .t{display:flex;align-items:center;gap:8px;font-weight:700}
+  .col-head .dot{width:12px;height:12px;border-radius:50%}
+  .col-head small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .count{min-width:30px;text-align:center;font-weight:800;border-radius:999px;padding:2px 9px;font-size:14px}
+  .col.green .col-head{background:linear-gradient(180deg,#f0fdf4,#fff)}
+  .col.green .dot{background:#22c55e}
+  .col.green .count{background:var(--ok-soft);color:#14532d}
+  .col.yellow .col-head{background:linear-gradient(180deg,#fefce8,#fff)}
+  .col.yellow .dot{background:#eab308}
+  .col.yellow .count{background:var(--warn-soft);color:#713f12}
+  .col.red .col-head{background:linear-gradient(180deg,#fef2f2,#fff)}
+  .col.red .dot{background:#ef4444}
+  .col.red .count{background:var(--bad-soft);color:#7f1d1d}
+  .col-body{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .col-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 8px;border:1px dashed var(--line2);border-radius:10px}
+
+  .student{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px;transition:box-shadow .15s,border-color .15s}
+  .student:hover{border-color:#a5b4fc;box-shadow:0 4px 12px rgba(79,70,229,.10)}
+  .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--brand-soft);color:var(--brand-d)}
+  .s-main{flex:1;min-width:0}
+  .s-name{font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .s-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s-score{font-weight:800;font-size:17px;flex:none}
+  .col.green .s-score{color:var(--ok)}
+  .col.yellow .s-score{color:var(--warn)}
+  .col.red .s-score{color:var(--bad)}
+  .mail-badge{font-size:15px;line-height:1}
+  .move-tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+  .move-tag.up{background:var(--ok-soft);color:#14532d}
+  .move-tag.down{background:var(--bad-soft);color:#7f1d1d}
+  .student.moved{animation:pop .7s ease}
+  @keyframes pop{0%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}60%{box-shadow:0 0 0 8px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
+  @media (prefers-reduced-motion:reduce){.student.moved{animation:none}}
+
+  /* Messages panel */
+  .panel{display:flex;flex-direction:column;gap:14px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .switch{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px}
+  .switch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .switch .track{width:46px;height:26px;border-radius:999px;background:#cbd5e1;position:relative;transition:background .2s;flex:none}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+  .switch input:checked + .track{background:var(--brand)}
+  .switch input:checked + .track::after{transform:translateX(20px)}
+  .switch input:focus-visible + .track{outline:3px solid rgba(79,70,229,.35);outline-offset:2px}
+  .note{font-size:13px;border-radius:10px;padding:9px 12px;border:1px solid}
+  .note.info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+  .note.warn{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+  .opts{display:grid;gap:12px}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .choice span{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:6px 13px;font-size:14px;background:#fff}
+  .choice input:checked + span{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-d);font-weight:600}
+  .choice input:focus-visible + span{outline:3px solid rgba(79,70,229,.35);outline-offset:1px}
+  textarea.tpl{width:100%;min-height:110px;resize:vertical;line-height:1.45}
+  .ph-list{display:flex;gap:6px;flex-wrap:wrap}
+  .ph{border:1px dashed var(--line2);background:#f8fafc;border-radius:7px;padding:2px 8px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}
+  .ph:hover{border-color:var(--brand);color:var(--brand-d)}
+  .cci-preview{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:12px}
+  .cci-preview .meta{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .cci-preview .body{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+  .cci-preview select{width:100%;margin-bottom:8px}
+  .rule{font-size:12.5px;color:var(--muted)}
+
+  .outbox{display:grid;gap:10px}
+  .cci-msg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .cci-msg.skipped{opacity:.7}
+  .cci-msg-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .cci-msg-head b{font-size:14.5px}
+  .cci-msg .body{white-space:pre-wrap;font-size:13.5px;margin:6px 0;color:#1e293b}
+  .cci-msg textarea{width:100%;min-height:90px}
+  .cci-msg-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .cci-msg .status{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .cci-msg .status.queued{background:var(--brand-soft);color:var(--brand-d)}
+  .cci-msg .status.sent{background:var(--ok-soft);color:#14532d}
+  .cci-msg .status.skipped{background:#f1f5f9;color:#475569}
+  .chan{font-size:12px;color:var(--muted)}
+
+  /* Modals */
+  .detail-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .pill.green{background:var(--ok-soft);color:#14532d}
+  .pill.yellow{background:var(--warn-soft);color:#713f12}
+  .pill.red{background:var(--bad-soft);color:#7f1d1d}
+  .latest{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;margin-bottom:14px}
+  table.hist{width:100%;border-collapse:collapse;font-size:14px}
+  table.hist th,table.hist td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left}
+  table.hist th{font-size:12.5px;color:var(--muted)}
+  table.hist td.num{text-align:right;font-weight:700}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:12px 0 4px;padding:0 4px;border-bottom:1px solid var(--line2);position:relative}
+  .bar{flex:1;border-radius:6px 6px 0 0;min-width:14px;position:relative;background:#c7d2fe}
+  .bar.green{background:#86efac}.bar.yellow{background:#fde047}.bar.red{background:#fca5a5}
+  .bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;color:#334155}
+  .line-marker{position:absolute;left:0;right:0;border-top:2px dashed #94a3b8}
+
+
+  @media (max-width:1100px){.layout{grid-template-columns:1fr}}
+  @media (max-width:760px){
+    .board{grid-template-columns:1fr}
+    .col{min-height:0}
+    .legend-bands{margin-left:0}
+    .settings{gap:12px}
+  }
+
+  .cci-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .cci-head h2{margin:0 0 4px;font-size:19px}
+  .cci-head .sub{margin:0;color:var(--muted)}
+  .cci-settings{margin-bottom:16px;background:#f8fafc;box-shadow:none}
+  .src-tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:#e0f2fe;color:#075985}
+  .src-tag.sample{background:#f1f5f9;color:#475569}
+  .src-tag.sim{background:#ede9fe;color:#5b21b6}
+  .student.from-sheet{border-left:4px solid #38bdf8}
+  .cci-next{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .student:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:1px}
+  #panel5 .settings input[type=number]{border:1px solid var(--line2);border-radius:9px;padding:8px 10px;background:#fff}
+  .cci-sheet-next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border:1px solid #bae6fd;background:#f0f9ff;border-radius:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -337,6 +476,8 @@
     <button class="step" type="button" data-step="3"><span class="num">3</span><span class="label">Review &amp; Approve</span></button>
     <div class="step-line" data-line="3"></div>
     <button class="step" type="button" data-step="4"><span class="num">4</span><span class="label">Sheet</span></button>
+    <div class="step-line" data-line="4"></div>
+    <button class="step" type="button" data-step="5"><span class="num">5</span><span class="label">Class Check-In</span></button>
   </nav>
 
   <!-- ============ STEP 1: INPUT ============ -->
@@ -529,6 +670,10 @@
           <div class="gs-tabs"><span class="gs-tab" id="gsTabName">Responses</span></div>
         </div>
         <div class="legend" style="margin-top:10px"><span><i style="background:#dcfce7;border-color:#86efac"></i>Rows added by Approve &amp; Append</span></div>
+        <div class="cci-sheet-next" id="cciSheetNext">
+          <div><b>Next: Class Check-In</b><br><span class="hint">Approved quiz scores go onto the class board (Passing / Needs some work / Failing).</span></div>
+          <button class="btn primary" type="button" data-goto="5">Class Check-In →</button>
+        </div>
       </div>
 
       <aside>
@@ -551,9 +696,134 @@
     </div>
   </section>
 
+  <!-- ============ STEP 5: CLASS CHECK-IN ============ -->
+  <section id="panel5" data-panel="5" hidden>
+    <div class="cci-head">
+      <div>
+        <h2>5 · Class Check-In</h2>
+        <p class="sub">Scores from the approved sheet land on a three-column board with the class. Sample class data — nothing here is a real student, and no message is ever sent.</p>
+      </div>
+      <span class="badge">Sample data · demo only</span>
+    </div>
+
+    <section class="card settings cci-settings" aria-label="Class Check-In settings">
+      <div class="fg">
+        <label for="cciPassLine">Passing line</label>
+        <div class="with-unit"><input type="number" id="cciPassLine" min="1" max="100" step="1" inputmode="numeric" value="70"><span class="hint">%</span></div>
+      </div>
+      <div class="fg">
+        <label for="cciBandWidth">"Needs some work" band</label>
+        <div class="with-unit"><input type="number" id="cciBandWidth" min="0" max="50" step="1" inputmode="numeric" value="10"><span class="hint">points below the line</span></div>
+      </div>
+      <div class="legend-bands" id="cciLegend"></div>
+      <div class="settings-actions">
+        <button class="btn primary" type="button" id="cciBtnBatch">＋ Add/approve new batch</button>
+        <button class="btn" type="button" id="cciBtnReset">↺ Reset check-in</button>
+      </div>
+      <p class="hint batch-note" id="cciSourceNote"></p>
+    </section>
+
+    <div class="layout">
+      <section class="board" aria-label="Class board">
+        <div class="col green" data-col="green">
+          <div class="col-head"><div class="t"><span class="dot"></span><div>Passing<small id="cciRangeGreen"></small></div></div><span class="count" id="cciCountGreen">0</span></div>
+          <div class="col-body" id="cciBodyGreen"></div>
+        </div>
+        <div class="col yellow" data-col="yellow">
+          <div class="col-head"><div class="t"><span class="dot"></span><div>Needs some work<small id="cciRangeYellow"></small></div></div><span class="count" id="cciCountYellow">0</span></div>
+          <div class="col-body" id="cciBodyYellow"></div>
+        </div>
+        <div class="col red" data-col="red">
+          <div class="col-head"><div class="t"><span class="dot"></span><div>Failing<small id="cciRangeRed"></small></div></div><span class="count" id="cciCountRed">0</span></div>
+          <div class="col-body" id="cciBodyRed"></div>
+        </div>
+      </section>
+
+      <aside class="card panel" aria-label="Check-in messages">
+        <div class="panel-head">
+          <h2>Check-in messages</h2>
+          <label class="switch"><input type="checkbox" id="cciMsgToggle"><span class="track" aria-hidden="true"></span><span id="cciMsgToggleLabel">Off</span></label>
+        </div>
+        <div class="note info">Demo only: no email or text is ever sent, and this page makes no network requests.</div>
+
+        <div class="opts">
+          <div class="fg">
+            <span class="lbl">Channel</span>
+            <div class="choices" role="radiogroup" aria-label="Channel">
+              <label class="choice"><input type="radio" name="cciChannel" value="email"><span>Email</span></label>
+              <label class="choice"><input type="radio" name="cciChannel" value="text"><span>Text</span></label>
+              <label class="choice"><input type="radio" name="cciChannel" value="both"><span>Both</span></label>
+            </div>
+            <div class="note warn" id="cciTextNote" hidden>Text is an add-on: it needs a texting service and students' or families' consent before any text could be sent.</div>
+          </div>
+
+          <div class="fg">
+            <span class="lbl">When a student drops into Failing</span>
+            <div class="choices" role="radiogroup" aria-label="Send mode">
+              <label class="choice"><input type="radio" name="cciMode" value="approval"><span>Queue for my approval</span></label>
+              <label class="choice"><input type="radio" name="cciMode" value="auto"><span>Send automatically</span></label>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label for="cciClassName">Class name</label>
+            <input type="text" id="cciClassName" maxlength="60">
+          </div>
+
+          <div class="fg">
+            <label for="cciTemplate">Message template</label>
+            <textarea class="tpl" id="cciTemplate"></textarea>
+            <div class="ph-list" aria-label="Insert placeholder">
+              <button class="ph" type="button" data-ph="{first name}">{first name}</button>
+              <button class="ph" type="button" data-ph="{class}">{class}</button>
+              <button class="ph" type="button" data-ph="{score}">{score}</button>
+              <button class="ph" type="button" data-ph="{assignment}">{assignment}</button>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label for="cciPreviewStudent">Live preview for</label>
+            <div class="cci-preview">
+              <select id="cciPreviewStudent"></select>
+              <div class="meta" id="cciPreviewMeta"></div>
+              <div class="body" id="cciPreviewBody"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cciOutboxSection" hidden>
+          <div class="section-title">Outbox</div>
+          <p class="rule" style="margin:0 0 8px">Rule: at most one message per drop into Failing. A student who stays in red isn't messaged again; a new message is only possible if they leave red and drop back in.</p>
+          <div class="outbox" id="cciOutbox"></div>
+          <div class="empty-state" id="cciOutboxEmpty">No check-in messages yet. One is queued when a student drops into Failing.</div>
+        </div>
+      </aside>
+    </div>
+
+
+    <div class="cci-next">
+      <button class="btn" type="button" data-goto="4">← Back to sheet</button>
+      <button class="btn" type="button" data-goto="1">＋ Add another batch</button>
+    </div>
+  </section>
+
   <footer class="foot">Approve &amp; Append · clickable validation demo · Simulated Google Sheet — there is no real Google connection.
     · <button class="link-btn" type="button" id="btnAdminSignups">Pilot signups (0)</button></footer>
 </div>
+
+<div class="modal-backdrop" id="cciDetailModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="modal-head">
+      <div>
+        <h2 id="detailName"></h2>
+        <div class="detail-top" id="cciDetailStatus"></div>
+      </div>
+      <button class="modal-close" type="button" data-cci-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="cciDetailBody"></div>
+  </div>
+</div>
+
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1091,7 +1361,7 @@
    * Stepper                                                            *
    * ------------------------------------------------------------------ */
   function canGoTo(step) {
-    if (step === 1 || step === 4) return true;
+    if (step === 1 || step === 4 || step === 5) return true;
     if (step === 2) return state.records.length > 0;
     if (step === 3) return state.records.length > 0 && mappedCount() > 0;
     return false;
@@ -1663,6 +1933,7 @@
     persistSheets(); persistAudit();
     renderSheet();
     renderPilotCta();
+    cciOnDataChange();
     toast('↶ Undid last append — removed ' + entry.rowsAdded + (entry.rowsAdded === 1 ? ' row' : ' rows'));
   }
 
@@ -1674,6 +1945,12 @@
     state.step = 1;
     renderAll();
     renderPilotCta();
+    cci = cciDefaults();
+    cciMoves = {};
+    cciSyncEpisodes(false);
+    $('#cciPassLine').value = cci.passing;
+    $('#cciBandWidth').value = cci.band;
+    cciOnDataChange();
     toast('Demo reset. Sheets are back to their sample rows; saved templates were kept.');
   }
 
@@ -1688,6 +1965,7 @@
     if (state.step === 3) renderReview();
     renderSheet();
     renderPilotCta();
+    cciOnDataChange();
   }
 
   /* ------------------------------------------------------------------ *
@@ -2204,7 +2482,502 @@
   });
   renderAdminCount();
 
-  window.__approveAppend = { getState: function () { return state; }, getSheets: function () { return sheets; }, getAudit: function () { return audit; }, sampleJSON: SAMPLE_JSON, getSignups: function () { return signups; }, config: { email: SIGNUP_EMAIL, endpoint: SIGNUP_ENDPOINT } };
+
+  /* ------------------------------------------------------------------ *
+   * Step 5: Class Check-In                                             *
+   * Board = seeded sample class + students from approved rows in any   *
+   * sheet that has a Score column. Nothing is ever sent.               *
+   * ------------------------------------------------------------------ */
+  var CCI_KEY = 'approveAppend.demo.checkin.v1';
+  var CCI_ASSIGNMENTS = [
+    { name: 'Unit 1 check · Cells', date: '2026-10-30' },
+    { name: 'Lab: Microscope', date: '2026-11-06' },
+    { name: 'Unit 2 check · Genetics', date: '2026-11-12' },
+    { name: 'Unit 3 test · Ecology', date: '2026-11-17' }
+  ];
+  var CCI_BATCHES = [
+    { name: 'Quiz 3 · Photosynthesis', date: '2026-12-11', scores: [90, 74, 63, 55, 81, 69, 66, 88, 61, 72, 58, 95] },
+    { name: 'Lab: Plant cells', date: '2026-12-16', scores: [93, 71, 78, 62, 85, 64, 52, 91, 70, 67, 73, 89] },
+    { name: 'Quiz 4 · Ecosystems', date: '2026-12-18', scores: [88, 66, 80, 48, 79, 71, 61, 86, 75, 59, 69, 92] }
+  ];
+  var CCI_DEFAULT_TEMPLATE = 'Hi {first name},\n\nI noticed your latest score in {class} ({assignment}) was {score}%. Let\'s find a time this week to go over it together. You can do this!\n\n— Your teacher';
+
+  function cciSeedStudents() {
+    var base = [
+      ['Maya', 'S', [88, 92, 85, 90]],
+      ['Liam', 'O', [72, 75, 70, 76]],
+      ['Sofia', 'R', [64, 61, 66, 62]],
+      ['Noah', 'K', [55, 58, 52, 50]],
+      ['Ava', 'M', [80, 84, 79, 83]],
+      ['Ethan', 'B', [66, 68, 65, 67]],
+      ['Grace', 'L', [70, 64, 60, 57]],
+      ['Owen', 'P', [95, 90, 93, 96]],
+      ['Chloe', 'D', [60, 63, 58, 64]],
+      ['Lucas', 'T', [77, 73, 75, 71]],
+      ['Zoe', 'W', [50, 55, 57, 54]],
+      ['Ben', 'H', [85, 88, 90, 87]]
+    ];
+    return base.map(function (b, i) {
+      return {
+        id: 's' + (i + 1), first: b[0], last: b[1],
+        history: b[2].map(function (sc, j) { return { assignment: CCI_ASSIGNMENTS[j].name, date: CCI_ASSIGNMENTS[j].date, score: sc }; })
+      };
+    });
+  }
+  function cciDefaults() {
+    return {
+      className: 'Period 3 Biology', passing: 70, band: 10,
+      sample: cciSeedStudents(), batchIndex: 0,
+      messagesOn: false, channel: 'email', mode: 'approval',
+      template: CCI_DEFAULT_TEMPLATE, previewStudent: 's4',
+      outbox: [], episodes: {}, statusBefore: {}, simScores: {}, simBatch: 0
+    };
+  }
+  var cci = loadJSON(CCI_KEY, null);
+  if (!cci || !Array.isArray(cci.sample) || cci.sample.length !== 12) cci = cciDefaults();
+  ['outbox'].forEach(function (k) { if (!Array.isArray(cci[k])) cci[k] = []; });
+  ['episodes', 'statusBefore', 'simScores'].forEach(function (k) { if (!cci[k] || typeof cci[k] !== 'object') cci[k] = {}; });
+  function cciSave() { saveJSON(CCI_KEY, cci); }
+
+  function cciFmtDate(iso) {
+    var p = String(iso || '').split(/[ T]/)[0].split('-');
+    if (p.length < 3) return String(iso || '');
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[Number(p[1]) - 1] + ' ' + Number(p[2]);
+  }
+  function cciShortName(full) {
+    var parts = String(full || '').trim().split(/\s+/);
+    if (parts.length < 2) return parts[0] || '';
+    return parts[0] + ' ' + parts[parts.length - 1].charAt(0).toUpperCase() + '.';
+  }
+  function cciInitials(full) {
+    var parts = String(full || '').trim().split(/\s+/);
+    return ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
+  }
+  // "18/20" -> 90, "85%" -> 85, "72" -> 72; otherwise null
+  function cciParseScore(v) {
+    var s = String(v == null ? '' : v).trim();
+    var m = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+    if (m && Number(m[2]) > 0) return Math.round(Number(m[1]) / Number(m[2]) * 1000) / 10;
+    m = s.match(/^(\d+(?:\.\d+)?)\s*%$/);
+    if (m) return Number(m[1]);
+    if (/^\d+(?:\.\d+)?$/.test(s)) return Number(s);
+    return null;
+  }
+  function cciDateKey(d) {
+    var m = String(d || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+    return m ? m[1] + m[2] + m[3] : '';
+  }
+  // Stable sort by date; entries without a date keep their place.
+  function cciSortHistory(hist) {
+    return hist.map(function (h, i) { return [h, i]; }).sort(function (a, b) {
+      var ka = cciDateKey(a[0].date), kb = cciDateKey(b[0].date);
+      if (ka && kb && ka !== kb) return ka < kb ? -1 : 1;
+      return a[1] - b[1];
+    }).map(function (x) { return x[0]; });
+  }
+  function cciFindCol(cols, re) {
+    for (var i = 0; i < cols.length; i++) if (re.test(cols[i])) return cols[i];
+    return null;
+  }
+
+  // Students from the sheets: every sheet with a Score column and a name column.
+  var cciSkipped = [];
+  function cciSheetStudents() {
+    var map = {}, order = [];
+    cciSkipped = [];
+    Object.keys(sheets).forEach(function (sid) {
+      var sh = sheets[sid];
+      var scoreCol = cciFindCol(sh.columns, /score|grade|percent|points/i);
+      var nameCol = cciFindCol(sh.columns, /student.*name|^student$|^name$|full name/i) || cciFindCol(sh.columns, /name/i);
+      if (!scoreCol || !nameCol) return;
+      var quizCol = cciFindCol(sh.columns, /quiz|assignment|assessment|test/i);
+      var dateCol = cciFindCol(sh.columns, /submitted|date|timestamp/i);
+      sh.rows.forEach(function (r) {
+        var nm = String(r.values[nameCol] || '').trim();
+        if (!nm) return;
+        var pct = cciParseScore(r.values[scoreCol]);
+        if (pct == null) { cciSkipped.push(nm + ' (' + (String(r.values[scoreCol] || '').trim() || 'no score') + ')'); return; }
+        var key = 'sheet:' + sid + ':' + nm.toLowerCase();
+        if (!map[key]) {
+          map[key] = { id: key, fullName: nm, first: nm.split(/\s+/)[0], display: cciShortName(nm), initials: cciInitials(nm), history: [], source: 'sheet', sheetTitle: sh.title };
+          order.push(key);
+        }
+        map[key].history.push({
+          assignment: quizCol && r.values[quizCol] ? String(r.values[quizCol]) : sh.tab,
+          date: dateCol ? String(r.values[dateCol] || '') : '',
+          score: pct, raw: String(r.values[scoreCol]).trim(), appended: r.origin === 'append'
+        });
+      });
+    });
+    return order.map(function (k) { return map[k]; });
+  }
+
+  // All board students, with simulated "new batch" scores appended.
+  function cciAllStudents() {
+    var list = cci.sample.map(function (s) {
+      return { id: s.id, first: s.first, display: s.first + ' ' + s.last + '.', initials: s.first.charAt(0) + s.last, source: 'sample', history: s.history.slice(), fromSheet: false };
+    });
+    // Sheet rows join the matching sample student (same first name and last initial); others are added.
+    cciSheetStudents().forEach(function (ss) {
+      var parts = ss.fullName.split(/\s+/);
+      var mkey = (parts[0] + '|' + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toLowerCase();
+      var match = null;
+      list.forEach(function (st) {
+        if (st.source === 'sample' && (st.first + '|' + st.initials.charAt(1)).toLowerCase() === mkey) match = st;
+      });
+      if (match) {
+        match.history = match.history.concat(ss.history);
+        match.fromSheet = true;
+        match.sheetTitle = ss.sheetTitle;
+        match.fullName = ss.fullName;
+      } else {
+        ss.fromSheet = true;
+        list.push(ss);
+      }
+    });
+    list.forEach(function (st) {
+      var sims = cci.simScores[st.id] || [];
+      if (sims.length) st.history = st.history.concat(sims);
+      st.history = cciSortHistory(st.history);
+    });
+    return list;
+  }
+  function cciLatest(st) { return st.history[st.history.length - 1]; }
+  function cciYellowFloor() { return Math.max(0, cci.passing - cci.band); }
+  function cciStatus(score) {
+    if (score >= cci.passing) return 'green';
+    if (cci.band > 0 && score >= cciYellowFloor()) return 'yellow';
+    return 'red';
+  }
+  var CCI_LABEL = { green: 'Passing', yellow: 'Needs some work', red: 'Failing' };
+  var CCI_RANK = { red: 0, yellow: 1, green: 2 };
+  function cciStatuses(list) {
+    var m = {};
+    list.forEach(function (st) { m[st.id] = cciStatus(cciLatest(st).score); });
+    return m;
+  }
+
+  /* ---------- messages ---------- */
+  function cciChannelLabel(c) { return c === 'email' ? 'Email' : c === 'text' ? 'Text' : 'Email + Text'; }
+  function cciRenderTemplate(st) {
+    var l = cciLatest(st);
+    return String(cci.template)
+      .replace(/\{first name\}/gi, st.first)
+      .replace(/\{class\}/gi, cci.className)
+      .replace(/\{score\}/gi, String(l.score))
+      .replace(/\{assignment\}/gi, l.assignment);
+  }
+  function cciQueue(st) {
+    if (!cci.messagesOn || cci.episodes[st.id]) return false;
+    var l = cciLatest(st);
+    var auto = cci.mode === 'auto';
+    cci.outbox.unshift({
+      id: uid('cci'), studentId: st.id, studentName: st.display, channel: cci.channel,
+      assignment: l.assignment, score: l.score, body: cciRenderTemplate(st), edited: false,
+      status: auto ? 'sent' : 'queued', auto: auto, createdAt: new Date().toISOString()
+    });
+    cci.episodes[st.id] = true;
+    return true;
+  }
+  // Compare with statuses before the change; queue at most one message per drop into red.
+  function cciSyncEpisodes(recordMoves) {
+    var list = cciAllStudents();
+    var created = 0;
+    cciMoves = {};
+    list.forEach(function (st) {
+      var now = cciStatus(cciLatest(st).score);
+      var before = cci.statusBefore[st.id];
+      if (recordMoves && before && before !== now) {
+        cciMoves[st.id] = CCI_RANK[now] > CCI_RANK[before] ? 'up' : 'down';
+      }
+      if (now !== 'red') { cci.episodes[st.id] = false; }
+      else if (before !== 'red') {
+        cci.episodes[st.id] = false; // new drop (or new student already in red)
+        if (cciQueue(st)) created++;
+      }
+      cci.statusBefore[st.id] = now;
+    });
+    cciSave();
+    return created;
+  }
+  var cciMoves = {};
+
+  /* ---------- rendering ---------- */
+  function cciCapture() {
+    var pos = {};
+    $all('#panel5 .student').forEach(function (el) { pos[el.getAttribute('data-id')] = el.getBoundingClientRect(); });
+    return pos;
+  }
+  function cciAnimate(prev) {
+    if (!prev || reduceMotionAA() || state.step !== 5) return;
+    $all('#panel5 .student').forEach(function (el) {
+      var before = prev[el.getAttribute('data-id')];
+      if (!before) return;
+      var after = el.getBoundingClientRect();
+      var dx = before.left - after.left, dy = before.top - after.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      el.style.transition = 'none';
+      el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      el.getBoundingClientRect();
+      requestAnimationFrame(function () {
+        el.style.transition = 'transform .55s cubic-bezier(.2,.8,.2,1)';
+        el.style.transform = '';
+      });
+    });
+  }
+  function reduceMotionAA() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  function cciScoreText(l) {
+    var t = (Math.round(l.score * 10) / 10) + '%';
+    return t;
+  }
+  function cciRenderBoard() {
+    var list = cciAllStudents();
+    var groups = { green: [], yellow: [], red: [] };
+    list.forEach(function (st) { groups[cciStatus(cciLatest(st).score)].push(st); });
+    ['green', 'yellow', 'red'].forEach(function (g) {
+      var G = g.charAt(0).toUpperCase() + g.slice(1);
+      groups[g].sort(function (a, b) { return cciLatest(b).score - cciLatest(a).score || a.display.localeCompare(b.display); });
+      $('#cciCount' + G).textContent = String(groups[g].length);
+      var body = $('#cciBody' + G);
+      if (!groups[g].length) { body.innerHTML = '<div class="col-empty">No students here</div>'; return; }
+      body.innerHTML = groups[g].map(function (st) {
+        var l = cciLatest(st);
+        var badge = (cci.messagesOn && g === 'red') ? '<span class="mail-badge" title="Check-in message for this drop into Failing">✉️</span>' : '';
+        var mv = cciMoves[st.id] ? '<span class="move-tag ' + cciMoves[st.id] + '">' + (cciMoves[st.id] === 'up' ? '▲ moved up' : '▼ moved down') + '</span>' : '';
+        var tag = st.fromSheet
+          ? (l.appended ? '<span class="src-tag">From approved sheet</span>' : (st.source === 'sample' ? '' : '<span class="src-tag">From sheet</span>'))
+          : '';
+        if (l.simulated) tag += '<span class="src-tag sim">Simulated batch</span>';
+        var sub = l.assignment + (l.date ? ' · ' + cciFmtDate(l.date) : '') + (l.raw && l.raw.replace(/\s/g, '') !== String(l.score) ? ' · ' + l.raw : '');
+        return '<button type="button" class="student' + (st.fromSheet ? ' from-sheet' : '') + (cciMoves[st.id] ? ' moved' : '') + '" data-id="' + esc(st.id) + '">' +
+          '<span class="avatar">' + esc(st.initials) + '</span>' +
+          '<span class="s-main"><span class="s-name">' + esc(st.display) + badge + mv + tag + '</span>' +
+          '<span class="s-sub">' + esc(sub) + '</span></span>' +
+          '<span class="s-score">' + cciScoreText(l) + '</span></button>';
+      }).join('');
+    });
+    var yf = cciYellowFloor();
+    $('#cciRangeGreen').textContent = cci.passing + '% and above';
+    $('#cciRangeYellow').textContent = cci.band > 0 ? yf + '% – below ' + cci.passing + '%' : 'Band is 0: none';
+    $('#cciRangeRed').textContent = 'Below ' + (cci.band > 0 ? yf : cci.passing) + '%';
+    $('#cciLegend').innerHTML =
+      '<span class="band green"><i></i>Passing ≥ ' + cci.passing + '%</span>' +
+      '<span class="band yellow"><i></i>Needs some work ' + (cci.band > 0 ? yf + '%–' + (cci.passing - 0.1) + '%' : '(off)') + '</span>' +
+      '<span class="band red"><i></i>Failing &lt; ' + (cci.band > 0 ? yf : cci.passing) + '%</span>';
+    var sheetCount = list.filter(function (s) { return s.fromSheet; }).length;
+    var appendedCount = list.filter(function (s) { return s.fromSheet && cciLatest(s).appended; }).length;
+    var extra = list.length - cci.sample.length;
+    var nb = CCI_BATCHES[cci.batchIndex % CCI_BATCHES.length];
+    $('#cciSourceNote').innerHTML = 'Board: <b>' + cci.sample.length + '</b> sample students' + (extra ? ' + <b>' + extra + '</b> new from the sheet' : '') + '. <b>' + sheetCount + '</b> student(s) have rows from "' + esc(sheets.quiz ? sheets.quiz.title : 'the sheet') + '" (blue edge), and <b>' + appendedCount + '</b> show a score approved in Approve &amp; Append. ' +
+      (cciSkipped.length ? '<br>Not on the board because the score isn\'t a number: ' + esc(cciSkipped.join(', ')) + '.' : '') +
+      '<br>Next simulated batch: ' + esc(nb.name) + ' (' + cciFmtDate(nb.date) + ').';
+  }
+
+  function cciRenderPanel() {
+    $('#cciMsgToggle').checked = !!cci.messagesOn;
+    $('#cciMsgToggleLabel').textContent = cci.messagesOn ? 'On' : 'Off';
+    $all('input[name="cciChannel"]').forEach(function (r) { r.checked = r.value === cci.channel; });
+    $all('input[name="cciMode"]').forEach(function (r) { r.checked = r.value === cci.mode; });
+    $('#cciTextNote').hidden = !(cci.channel === 'text' || cci.channel === 'both');
+    if ($('#cciClassName').value !== cci.className) $('#cciClassName').value = cci.className;
+    if ($('#cciTemplate').value !== cci.template) $('#cciTemplate').value = cci.template;
+    var list = cciAllStudents();
+    if (!cci.previewChosen || !list.some(function (s) { return s.id === cci.previewStudent; })) {
+      var red = list.filter(function (s) { return cciStatus(cciLatest(s).score) === 'red'; })[0];
+      cci.previewStudent = (red || list[0]).id;
+    }
+    $('#cciPreviewStudent').innerHTML = list.slice().sort(function (a, b) { return a.display.localeCompare(b.display); }).map(function (st) {
+      return '<option value="' + esc(st.id) + '"' + (st.id === cci.previewStudent ? ' selected' : '') + '>' + esc(st.display) + ' · ' + cciScoreText(cciLatest(st)) + '</option>';
+    }).join('');
+    cciRenderPreview(list);
+    $('#cciOutboxSection').hidden = !cci.messagesOn;
+    cciRenderOutbox();
+  }
+  function cciRenderPreview(list) {
+    list = list || cciAllStudents();
+    var st = list.filter(function (s) { return s.id === cci.previewStudent; })[0] || list[0];
+    var l = cciLatest(st);
+    $('#cciPreviewMeta').textContent = 'Via ' + cciChannelLabel(cci.channel) + ' · latest: ' + l.assignment + ' · ' + cciScoreText(l);
+    $('#cciPreviewBody').textContent = cciRenderTemplate(st);
+  }
+  function cciRenderOutbox() {
+    $('#cciOutboxEmpty').hidden = cci.outbox.length > 0;
+    $('#cciOutbox').innerHTML = cci.outbox.map(function (m) {
+      var label = m.status === 'queued' ? 'Waiting for your approval' : m.status === 'sent' ? 'Sent (demo, nothing actually sent)' + (m.auto ? ' · automatic' : '') : 'Skipped';
+      var body = m.editing ? '<textarea data-cci-edit="' + m.id + '" aria-label="Edit message">' + esc(m.body) + '</textarea>' : '<div class="body">' + esc(m.body) + '</div>';
+      var actions = '';
+      if (m.status === 'queued' && m.editing) {
+        actions = '<button class="btn sm primary" type="button" data-cci-msg="save" data-id="' + m.id + '">Save &amp; approve</button><button class="btn sm" type="button" data-cci-msg="cancel" data-id="' + m.id + '">Cancel</button>';
+      } else if (m.status === 'queued') {
+        actions = '<button class="btn sm success" type="button" data-cci-msg="approve" data-id="' + m.id + '">Approve</button><button class="btn sm" type="button" data-cci-msg="edit" data-id="' + m.id + '">Edit</button><button class="btn sm ghost" type="button" data-cci-msg="skip" data-id="' + m.id + '">Skip</button>';
+      }
+      return '<div class="cci-msg ' + m.status + '" data-msg-id="' + m.id + '"><div class="cci-msg-head"><b>✉️ ' + esc(m.studentName) + '</b><span class="status ' + m.status + '">' + esc(label) + '</span></div>' +
+        '<div class="chan">Via ' + esc(cciChannelLabel(m.channel)) + ' · ' + esc(m.assignment) + ' · ' + m.score + '%' + (m.edited ? ' · edited' : '') + '</div>' +
+        body + (actions ? '<div class="cci-msg-actions">' + actions + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  function cciRender(prev) {
+    cciRenderBoard();
+    cciRenderPanel();
+    if ($('#cciPassLine').value !== String(cci.passing) && document.activeElement !== $('#cciPassLine')) $('#cciPassLine').value = cci.passing;
+    if ($('#cciBandWidth').value !== String(cci.band) && document.activeElement !== $('#cciBandWidth')) $('#cciBandWidth').value = cci.band;
+    cciAnimate(prev);
+  }
+
+  /* ---------- actions ---------- */
+  function cciSetThresholds(passing, band) {
+    var prev = cciCapture();
+    cciMoves = {};
+    if (passing != null && isFinite(passing)) cci.passing = Math.min(100, Math.max(1, Math.round(passing)));
+    if (band != null && isFinite(band)) cci.band = Math.min(50, Math.max(0, Math.round(band)));
+    cciSyncEpisodes(true);
+    cciRender(prev);
+  }
+  function cciAddBatch() {
+    var prev = cciCapture();
+    var batch = CCI_BATCHES[cci.batchIndex % CCI_BATCHES.length];
+    cci.simBatch++;
+    var list = cciAllStudents();
+    list.forEach(function (st, i) {
+      var score;
+      if (st.source === 'sample') score = batch.scores[i % batch.scores.length];
+      else {
+        // sheet students: vary their latest score a little, deterministically
+        var last = cciLatest(st).score;
+        var delta = ((i * 7 + cci.simBatch * 5) % 21) - 8;
+        score = Math.max(0, Math.min(100, Math.round(last + delta)));
+      }
+      if (!cci.simScores[st.id]) cci.simScores[st.id] = [];
+      cci.simScores[st.id].push({ assignment: batch.name, date: batch.date, score: score, simulated: true });
+    });
+    cci.batchIndex++;
+    var created = cciSyncEpisodes(true);
+    var moved = Object.keys(cciMoves).length;
+    cciRender(prev);
+    toast('Added ' + batch.name + ' (simulated) · ' + moved + ' student(s) changed column' + (created ? ' · ' + created + ' check-in message(s) ' + (cci.mode === 'auto' ? 'sent (demo)' : 'queued') : ''));
+  }
+  function cciReset() {
+    cci = cciDefaults();
+    cciMoves = {};
+    cciSyncEpisodes(false);
+    $('#cciPassLine').value = cci.passing;
+    $('#cciBandWidth').value = cci.band;
+    cciRender();
+    toast('Class Check-In reset. The sheet is unchanged.');
+  }
+
+  /* ---------- detail ---------- */
+  function cciOpenDetail(id) {
+    var st = cciAllStudents().filter(function (s) { return s.id === id; })[0];
+    if (!st) return;
+    var l = cciLatest(st);
+    var s = cciStatus(l.score);
+    $('#detailName').textContent = st.fullName || st.display;
+    $('#cciDetailStatus').innerHTML = '<span class="pill ' + s + '">' + CCI_LABEL[s] + ' · ' + cciScoreText(l) + '</span>' +
+      (st.source === 'sample' ? '<span class="src-tag sample">Sample student</span>' : '') +
+      (st.fromSheet ? '<span class="src-tag">Rows from ' + esc(st.sheetTitle || 'sheet') + '</span>' : '') +
+      ((cci.messagesOn && s === 'red') ? '<span class="pill red">✉️ Check-in</span>' : '');
+    var bars = st.history.map(function (h) {
+      return '<div class="bar ' + cciStatus(h.score) + '" style="height:' + Math.max(4, Math.min(100, h.score)) + '%" title="' + esc(h.assignment) + ': ' + h.score + '%"><span>' + h.score + '</span></div>';
+    }).join('');
+    var rows = st.history.slice().reverse().map(function (h, i) {
+      return '<tr' + (i === 0 ? ' style="font-weight:600"' : '') + '><td>' + esc(h.assignment) + (i === 0 ? ' <span class="hint">(latest)</span>' : '') + (h.simulated ? ' <span class="src-tag sim">simulated</span>' : (h.appended ? ' <span class="src-tag">approved</span>' : '')) + '</td><td>' + esc(h.date ? cciFmtDate(h.date) : '') + '</td>' +
+        '<td class="num"><span class="pill ' + cciStatus(h.score) + '">' + h.score + '%' + (h.raw && h.raw.replace(/\s/g, '') !== String(h.score) ? ' <span class="hint">(' + esc(h.raw) + ')</span>' : '') + '</span></td></tr>';
+    }).join('');
+    var msgs = cci.outbox.filter(function (m) { return m.studentId === st.id; });
+    $('#cciDetailBody').innerHTML =
+      '<div class="latest"><div class="section-title">Latest submission</div><b>' + esc(l.assignment) + '</b>' + (l.date ? ' · ' + esc(cciFmtDate(l.date)) : '') + ' · <b>' + cciScoreText(l) + '</b>' + (l.raw && l.raw.replace(/\s/g, '') !== String(l.score) ? ' <span class="hint">(recorded as ' + esc(l.raw) + ')</span>' : '') + '</div>' +
+      '<div class="section-title">Score history</div>' +
+      '<div class="bars">' + bars + '<div class="line-marker" style="bottom:' + cci.passing + '%"></div></div>' +
+      '<p class="hint" style="margin:4px 0 10px">Dashed line = passing line (' + cci.passing + '%).</p>' +
+      '<table class="hist"><thead><tr><th>Assignment</th><th>Date</th><th style="text-align:right">Score</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      (msgs.length ? '<div class="section-title" style="margin-top:14px">Check-in messages</div>' + msgs.map(function (m) {
+        return '<div class="hint">✉️ ' + esc(cciChannelLabel(m.channel)) + ' · ' + esc(m.assignment) + ' · ' + esc(m.status === 'queued' ? 'Waiting for your approval' : m.status === 'sent' ? 'Sent (demo, nothing actually sent)' : 'Skipped') + '</div>';
+      }).join('') : '');
+    $('#cciDetailModal').hidden = false;
+    document.body.classList.add('modal-open');
+  }
+  function cciCloseDetail() {
+    if ($('#cciDetailModal').hidden) return;
+    $('#cciDetailModal').hidden = true;
+    if ($all('.modal-backdrop').every(function (m) { return m.hidden; })) document.body.classList.remove('modal-open');
+  }
+
+  /* ---------- events ---------- */
+  $('#cciPassLine').addEventListener('input', function (e) { if (e.target.value !== '') cciSetThresholds(Number(e.target.value), null); });
+  $('#cciBandWidth').addEventListener('input', function (e) { if (e.target.value !== '') cciSetThresholds(null, Number(e.target.value)); });
+  $('#cciPassLine').addEventListener('change', function (e) { e.target.value = cci.passing; });
+  $('#cciBandWidth').addEventListener('change', function (e) { e.target.value = cci.band; });
+  $('#cciBtnBatch').addEventListener('click', cciAddBatch);
+  $('#cciBtnReset').addEventListener('click', cciReset);
+  $('#cciMsgToggle').addEventListener('change', function (e) {
+    cci.messagesOn = e.target.checked;
+    cciMoves = {};
+    var created = 0;
+    if (cci.messagesOn) {
+      cciAllStudents().forEach(function (st) {
+        if (cciStatus(cciLatest(st).score) === 'red' && cciQueue(st)) created++;
+      });
+    }
+    cciSave();
+    cciRender();
+    if (cci.messagesOn) toast('Check-in messages on · ' + created + ' message(s) ' + (cci.mode === 'auto' ? 'sent (demo)' : 'queued for approval'));
+  });
+  $all('input[name="cciChannel"]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { cci.channel = r.value; cciRenderPanel(); cciSave(); } }); });
+  $all('input[name="cciMode"]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { cci.mode = r.value; cciSave(); } }); });
+  $('#cciClassName').addEventListener('input', function (e) { cci.className = e.target.value; cciRenderPreview(); cciSave(); });
+  $('#cciTemplate').addEventListener('input', function (e) { cci.template = e.target.value; cciRenderPreview(); cciSave(); });
+  $('#cciPreviewStudent').addEventListener('change', function (e) { cci.previewStudent = e.target.value; cci.previewChosen = true; cciRenderPreview(); cciSave(); });
+
+  document.addEventListener('click', function (ev) {
+    var sb = ev.target.closest('#panel5 .student');
+    if (sb) { cciOpenDetail(sb.getAttribute('data-id')); return; }
+    if (ev.target.closest('[data-cci-close]') || ev.target.id === 'cciDetailModal') { cciCloseDetail(); return; }
+    var ph = ev.target.closest('#panel5 [data-ph]');
+    if (ph) {
+      var ta = $('#cciTemplate');
+      var a = ta.selectionStart == null ? ta.value.length : ta.selectionStart;
+      var b = ta.selectionEnd == null ? ta.value.length : ta.selectionEnd;
+      ta.value = ta.value.slice(0, a) + ph.getAttribute('data-ph') + ta.value.slice(b);
+      cci.template = ta.value;
+      cciRenderPreview(); cciSave();
+      ta.focus();
+      return;
+    }
+    var mb = ev.target.closest('[data-cci-msg]');
+    if (mb) {
+      var id = mb.getAttribute('data-id');
+      var m = cci.outbox.filter(function (x) { return x.id === id; })[0];
+      if (!m) return;
+      var act = mb.getAttribute('data-cci-msg');
+      if (act === 'approve') { m.status = 'sent'; toast('Marked as sent (demo, nothing actually sent)'); }
+      else if (act === 'skip') { m.status = 'skipped'; }
+      else if (act === 'edit') { m.editing = true; }
+      else if (act === 'cancel') { m.editing = false; }
+      else if (act === 'save') {
+        var ta2 = $('textarea[data-cci-edit="' + id + '"]');
+        if (ta2) { m.body = ta2.value; m.edited = true; }
+        m.editing = false; m.status = 'sent';
+        toast('Marked as sent (demo, nothing actually sent)');
+      }
+      cciRenderOutbox(); cciSave();
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cciCloseDetail(); });
+
+  // Called whenever sheets change (append, undo, reset, navigation).
+  function cciOnDataChange() {
+    if (!cci) return; // initial render happens before the check-in state is loaded
+    cciMoves = {};
+    cciSyncEpisodes(false);
+    cciRender();
+  }
+  cciSyncEpisodes(false);
+  cciRender();
+
+  window.__approveAppend = { getState: function () { return state; }, getSheets: function () { return sheets; }, getAudit: function () { return audit; }, sampleJSON: SAMPLE_JSON, getSignups: function () { return signups; }, config: { email: SIGNUP_EMAIL, endpoint: SIGNUP_ENDPOINT }, getCheckIn: function () { return cci; }, getBoard: function () { return cciAllStudents(); } };
 })();
 </script>
 </body>
