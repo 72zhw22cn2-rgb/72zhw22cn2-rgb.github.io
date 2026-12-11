@@ -302,6 +302,9 @@
     .modal-backdrop{padding:12px 8px}
     .modal-head,.modal-body{padding-left:16px;padding-right:16px}
   }
+  /* Honeypot: kept out of sight and out of the tab order */
+  .hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
+  #pilotForm{position:relative}
 </style>
 </head>
 <body>
@@ -622,6 +625,11 @@
             <label for="suNotes">Notes <span class="opt">(optional)</span></label>
             <textarea id="suNotes" name="notes" placeholder="Anything about the forms you work with today"></textarea>
           </div>
+          <!-- Honeypot for FormSubmit: hidden from people; bots that fill it are silently ignored. -->
+          <div class="hp" aria-hidden="true">
+            <label for="suHoney">Leave this field empty</label>
+            <input type="text" id="suHoney" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
         </div>
         <div class="form-foot">
           <span class="privacy-note" id="suPrivacy"></span>
@@ -698,7 +706,7 @@
    * ====================================================================== */
   var CONFIG = {
     SIGNUP_EMAIL: "andrescortez018745@gmail.com",
-    SIGNUP_ENDPOINT: ""
+    SIGNUP_ENDPOINT: "https://formsubmit.co/ajax/andrescortez018745@gmail.com"
   };
 </script>
 <script>
@@ -1933,6 +1941,7 @@
       nextBatch: $('#suNext').value.trim(),
       wouldPay: pay ? pay.value : '',
       notes: $('#suNotes').value.trim(),
+      honey: $('#suHoney') ? $('#suHoney').value : '',
       delivery: 'local'
     };
   }
@@ -1965,23 +1974,60 @@
     ['Notes', function (e) { return e.notes; }]
   ];
 
-  // POST to Formspree / Apps Script. Sent as application/x-www-form-urlencoded (a "simple" request,
-  // so the browser does not send a CORS preflight, which Apps Script web apps do not answer).
+  // POST the signup to the configured endpoint.
+  // FormSubmit's AJAX endpoint (formsubmit.co/ajax/...) expects JSON with
+  // Content-Type: application/json and Accept: application/json, and replies with JSON
+  // such as {"success":"true","message":"..."}. Other form backends (Formspree, Apps Script)
+  // are sent form-encoded data, as before.
+  function isFormSubmit() { return /^https:\/\/formsubmit\.co\//i.test(SIGNUP_ENDPOINT); }
+
   function sendSignupToEndpoint(entry) {
-    var params = new URLSearchParams();
-    SIGNUP_FIELDS.forEach(function (f) { params.append(f[0], String(f[1](entry) || '')); });
-    params.append('_subject', 'Approve & Append pilot signup: ' + entry.name);
+    var payload = {};
+    SIGNUP_FIELDS.forEach(function (f) { payload[f[0]] = String(f[1](entry) || ''); });
+    var opts;
+    if (isFormSubmit()) {
+      payload._subject = 'Approve & Append pilot signup';
+      payload._template = 'table';
+      payload._captcha = 'false'; // AJAX submissions cannot show a reCAPTCHA challenge
+      payload._honey = entry.honey || '';
+      payload._replyto = entry.email || '';
+      if (/^https?:/i.test(location.protocol)) payload._url = location.href.split('#')[0];
+      opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      };
+    } else {
+      payload._subject = 'Approve & Append pilot signup';
+      var params = new URLSearchParams();
+      Object.keys(payload).forEach(function (k) { params.append(k, payload[k]); });
+      opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'Accept': 'application/json' },
+        body: params.toString()
+      };
+    }
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    return fetch(SIGNUP_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', 'Accept': 'application/json' },
-      body: params.toString(),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (res) {
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(SIGNUP_ENDPOINT, opts).then(function (res) {
       if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('Server responded with ' + res.status);
-      return true;
+      return res.text().then(function (text) {
+        entry.endpointStatus = res.status;
+        entry.endpointResponse = text;
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) { data = null; }
+        var msg = data && data.message ? String(data.message) : '';
+        var success = data ? data.success : undefined;
+        var ok = success === true || String(success).toLowerCase() === 'true';
+        // Before the form owner activates the form, FormSubmit keeps the submission and
+        // emails an activation link; treat that as received by the service.
+        var activation = /activat/i.test(msg) || /confirm/i.test(msg);
+        if (!res.ok && !(activation && data)) throw new Error('Server responded with ' + res.status + (msg ? ': ' + msg : ''));
+        if (data && !ok && !activation) throw new Error(msg || 'The form service did not accept the submission.');
+        if (!data && !res.ok) throw new Error('Server responded with ' + res.status);
+        return { activationPending: !!(activation && !ok), message: msg };
+      });
     }, function (err) {
       if (timer) clearTimeout(timer);
       throw err;
@@ -2006,7 +2052,8 @@
     $('#btnRetrySend').hidden = true;
     $('#thanksTitle').textContent = 'Thanks for joining the pilot, ' + entry.name + '!';
     if (entry.delivery === 'sent') {
-      $('#thanksText').textContent = 'Your signup was sent. We\'ll be in touch about setting it up on your Google Sheet for your next batch.';
+      $('#thanksTitle').textContent = "You're in! James will be in touch.";
+      $('#thanksText').textContent = 'Your pilot signup was sent. James will set it up with you on your Google Sheet for your next batch.';
     } else if (entry.delivery === 'failed') {
       $('#thanksText').textContent = 'Your signup is saved in this browser.';
       warn.hidden = false;
@@ -2036,8 +2083,9 @@
     if (deliveryMode() !== 'endpoint') { showThanks(entry); return; }
     var btn = $('#suSubmit');
     btn.disabled = true; btn.textContent = 'Sending…';
-    sendSignupToEndpoint(entry).then(function () {
+    sendSignupToEndpoint(entry).then(function (r) {
       entry.delivery = 'sent';
+      entry.activationPending = !!(r && r.activationPending);
     }, function () {
       entry.delivery = 'failed';
     }).then(function () {
@@ -2051,7 +2099,7 @@
     if (!lastSignup || !SIGNUP_ENDPOINT) return;
     var b = $('#btnRetrySend');
     b.disabled = true; b.textContent = 'Sending…';
-    sendSignupToEndpoint(lastSignup).then(function () { lastSignup.delivery = 'sent'; }, function () { lastSignup.delivery = 'failed'; })
+    sendSignupToEndpoint(lastSignup).then(function (r) { lastSignup.delivery = 'sent'; lastSignup.activationPending = !!(r && r.activationPending); }, function () { lastSignup.delivery = 'failed'; })
       .then(function () {
         persistSignups();
         b.disabled = false; b.textContent = 'Try sending again';
