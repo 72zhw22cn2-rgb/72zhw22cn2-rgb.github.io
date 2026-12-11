@@ -697,7 +697,7 @@
    *  (see "Pilot signups" in the page footer, which can export CSV).       *
    * ====================================================================== */
   var CONFIG = {
-    SIGNUP_EMAIL: "",
+    SIGNUP_EMAIL: "andrescortez018745@gmail.com",
     SIGNUP_ENDPOINT: ""
   };
 </script>
@@ -1991,7 +1991,7 @@
   function signupMailto(entry) {
     var lines = SIGNUP_FIELDS.map(function (f) { return f[0] + ': ' + String(f[1](entry) || ''); });
     return 'mailto:' + encodeURIComponent(SIGNUP_EMAIL).replace(/%40/g, '@') +
-      '?subject=' + encodeURIComponent('Approve & Append pilot signup: ' + entry.name) +
+      '?subject=' + encodeURIComponent('Approve & Append pilot signup') +
       '&body=' + encodeURIComponent(lines.join('\n'));
   }
 
@@ -2014,7 +2014,8 @@
       $('#btnRetrySend').hidden = false;
       if (SIGNUP_EMAIL) { $('#btnSendEmail').hidden = false; $('#btnSendEmail').href = signupMailto(entry); }
     } else if (deliveryMode() === 'email') {
-      $('#thanksText').textContent = 'Your signup is saved in this browser. To send it to us, use the button below — it opens your email app with your details filled in.';
+      $('#thanksTitle').textContent = 'One last step: tap Send by email so James gets your signup';
+      $('#thanksText').textContent = 'Thanks, ' + entry.name + '! Your details are saved in this browser, but they are not sent yet. Tap "Send by email" below — it opens your email app with a message to James already filled in. Then just press Send.';
       $('#btnSendEmail').hidden = false;
       $('#btnSendEmail').href = signupMailto(entry);
     } else {
